@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kampüs Etkinlik</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <header class="ust">
+        <div class="cerceve ust-icerik">
+            <a class="marka" href="#etkinlikler">
+                <span aria-hidden="true">K</span>
+                Kampüs Etkinlik
+            </a>
+
+            <nav aria-label="Ana menü">
+                <a href="#etkinlikler" id="etkinlik-baglanti">Etkinlikler</a>
+                <a href="#kayitlarim" id="kayit-baglanti">
+                    Kayıtlarım <span id="kayit-sayisi">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cerceve">
+        <section id="etkinlikler" aria-labelledby="etkinlik-baslik">
+            <div class="giris">
+                <h1 id="etkinlik-baslik">Kampüste neler oluyor?</h1>
+                <p>Atölyeleri, seminerleri ve spor etkinliklerini keşfet.</p>
+            </div>
+
+            <div class="filtreler">
+                <label>
+                    Etkinlik ara
+                    <input id="arama" type="search" placeholder="Örn. Robotik">
+                </label>
+
+                <label>
+                    Kategori
+                    <select id="kategori">
+                        <option value="">Tümü</option>
+                        <option>Atölye</option>
+                        <option>Seminer</option>
+                        <option>Spor</option>
+                    </select>
+                </label>
+
+                <label>
+                    Tarih
+                    <input id="tarih" type="date">
+                </label>
+
+                <button id="temizle" class="ikincil" type="button">
+                    Filtreleri temizle
+                </button>
+            </div>
+
+            <p id="sonuc-sayisi" class="soluk" role="status"></p>
+            <div id="etkinlik-listesi" class="etkinlik-listesi"></div>
+        </section>
+
+        <section id="kayitlarim" aria-labelledby="kayit-baslik" hidden>
+            <h1 id="kayit-baslik">Kayıtlarım</h1>
+            <p class="soluk">Katılacağın etkinlikleri buradan takip edebilirsin.</p>
+            <div id="kayit-listesi" class="etkinlik-listesi"></div>
+        </section>
+
+        <p id="bildirim" role="status"></p>
+    </main>
+
+    <dialog id="etkinlik-detayi" aria-labelledby="detay-baslik">
+        <form method="dialog" class="kapat-alani">
+            <button class="ikincil" aria-label="Detayı kapat" autofocus>✕</button>
+        </form>
+
+        <div id="detay-kapak" class="kapak" aria-hidden="true"></div>
+
+        <div class="detay-icerik">
+            <span id="detay-kategori" class="etiket"></span>
+            <h2 id="detay-baslik"></h2>
+            <p id="detay-aciklama"></p>
+
+            <dl>
+                <dt>Tarih</dt>
+                <dd id="detay-tarih"></dd>
+
+                <dt>Konum</dt>
+                <dd id="detay-konum"></dd>
+
+                <dt>Kontenjan</dt>
+                <dd id="detay-yer"></dd>
+            </dl>
+
+            <button id="kayit-ol" type="button">Kayıt ol</button>
+        </div>
+    </dialog>
+
+    <template id="kart-sablonu">
+        <article class="etkinlik-karti">
+            <div class="kapak" aria-hidden="true"></div>
+
+            <div class="kart-icerik">
+                <span class="etiket"></span>
+                <h2></h2>
+                <p class="kart-tarih"></p>
+                <p class="kart-konum"></p>
+                <p class="kart-yer"></p>
+                <button type="button"></button>
+            </div>
+        </article>
+    </template>
+</body>
+</html>
