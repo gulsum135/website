@@ -32,6 +32,10 @@ function listeSayfasi() {
     const arama = sec("#arama");
     const kategori = sec("#kategori");
     const tarih = sec("#tarih");
+    const ilkKategori = new URLSearchParams(location.search).get("kategori");
+    if ([...kategori.options].some((secenek) => secenek.value === ilkKategori)) {
+        kategori.value = ilkKategori;
+    }
     let etkinlikler = [];
     let istekSirasi = 0;
 
@@ -88,7 +92,7 @@ function listeSayfasi() {
 
     function gorunumuSec() {
         const kayitAcik = location.hash === "#kayitlarim";
-        sec("#etkinlikler").hidden = kayitAcik;
+        sec("#ana-sayfa").hidden = kayitAcik;
         sec("#kayitlarim").hidden = !kayitAcik;
         sec("#etkinlik-baglanti").removeAttribute("aria-current");
         sec("#kayit-baglanti").removeAttribute("aria-current");
@@ -100,6 +104,7 @@ function listeSayfasi() {
     tarih.addEventListener("change", goster);
     sec("#temizle").addEventListener("click", () => {
         arama.value = kategori.value = tarih.value = "";
+        if (location.search) history.replaceState(null, "", location.pathname + location.hash);
         goster();
         arama.focus();
     });

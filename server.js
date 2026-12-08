@@ -63,6 +63,8 @@ const dosyalar = {
     "/": ["index.html", "text/html"],
     "/index.html": ["index.html", "text/html"],
     "/etkinlik.html": ["etkinlik.html", "text/html"],
+    "/robotik.webp": ["robotik.webp", "image/webp"],
+    "/kampus-logo.png": ["kampus-logo.png", "image/png"],
     "/etkinlikler.webp": ["etkinlikler.webp", "image/webp"],
     "/style.css": ["style.css", "text/css"],
     "/index.js": ["index.js", "text/javascript"]
