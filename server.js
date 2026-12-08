@@ -63,6 +63,7 @@ const dosyalar = {
     "/": ["index.html", "text/html"],
     "/index.html": ["index.html", "text/html"],
     "/etkinlik.html": ["etkinlik.html", "text/html"],
+    "/etkinlikler.webp": ["etkinlikler.webp", "image/webp"],
     "/style.css": ["style.css", "text/css"],
     "/index.js": ["index.js", "text/javascript"]
 };
@@ -77,7 +78,7 @@ const sunucu = createServer((req, res) => {
         const yol = new URL(req.url, "http://localhost").pathname;
         if (req.method === "GET" && Object.hasOwn(dosyalar, yol)) {
             const [ad, tur] = dosyalar[yol];
-            res.writeHead(200, { "Content-Type": tur + "; charset=utf-8" });
+            res.writeHead(200, { "Content-Type": tur.startsWith("image/") ? tur : tur + "; charset=utf-8" });
             return res.end(readFileSync(join(__dirname, ad)));
         }
 

@@ -17,7 +17,7 @@ function tarihYaz(deger) {
 
 function kapakDoldur(kapak, etkinlik) {
     kapak.dataset.tema = etkinlik.tema;
-    kapak.textContent = etkinlik.simge;
+    kapak.dataset.etkinlik = etkinlik.id;
 }
 
 function kontenjanYaz(etkinlik) {
