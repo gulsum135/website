@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Etkinlik Detayı | Kampüs Etkinlik</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <header class="ust">
+        <div class="cerceve ust-icerik">
+            <a class="marka" href="/"><span class="marka-simgesi"><img src="/kampus-logo.png" alt="" width="40" height="40"></span> Kampüs Etkinlik</a>
+            <nav aria-label="Ana menü">
+                <a href="/#etkinlikler">Etkinlikler</a>
+                <a href="/#kesfet">Keşfet</a>
+                <a href="/#nasil-katilirim">Nasıl katılırım?</a>
+                <a href="/#kayitlarim">Kayıtlarım</a>
+            </nav>
+        </div>
+    </header>
+    <main class="cerceve">
+        <a class="geri" href="/">← Etkinliklere dön</a>
+        <article id="detay" class="detay-paneli" hidden>
+            <div id="detay-kapak" class="kapak" aria-hidden="true"></div>
+            <div class="detay-icerik">
+                <span id="detay-kategori" class="etiket"></span>
+                <h1 id="detay-baslik"></h1>
+                <p id="detay-aciklama"></p>
+                <dl>
+                    <dt>Tarih</dt><dd id="detay-tarih"></dd>
+                    <dt>Konum</dt><dd id="detay-konum"></dd>
+                    <dt>Kontenjan</dt><dd id="detay-yer"></dd>
+                </dl>
+                <button id="kayit-islemi" type="button"></button>
+            </div>
+        </article>
+        <p id="bildirim" role="status"></p>
+    </main>
+</body>
+</html>

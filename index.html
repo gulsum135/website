@@ -10,13 +10,15 @@
 <body>
     <header class="ust">
         <div class="cerceve ust-icerik">
-            <a class="marka" href="#etkinlikler">
-                <span aria-hidden="true">K</span>
+            <a class="marka" href="/">
+                <span class="marka-simgesi"><img src="/kampus-logo.png" alt="" width="40" height="40"></span>
                 Kampüs Etkinlik
             </a>
 
             <nav aria-label="Ana menü">
                 <a href="#etkinlikler" id="etkinlik-baglanti">Etkinlikler</a>
+                <a href="#kesfet">Keşfet</a>
+                <a href="#nasil-katilirim">Nasıl katılırım?</a>
                 <a href="#kayitlarim" id="kayit-baglanti">
                     Kayıtlarım <span id="kayit-sayisi">0</span>
                 </a>
@@ -25,41 +27,69 @@
     </header>
 
     <main class="cerceve">
-        <section id="etkinlikler" aria-labelledby="etkinlik-baslik">
-            <div class="giris">
-                <h1 id="etkinlik-baslik">Kampüste neler oluyor?</h1>
-                <p>Atölyeleri, seminerleri ve spor etkinliklerini keşfet.</p>
-            </div>
+        <div id="ana-sayfa">
+            <section class="acilis" aria-labelledby="acilis-baslik">
+                <div>
+                    <h1 id="acilis-baslik">Kampüste bir yerin var.</h1>
+                    <p>Atölyelere katıl, yeni insanlarla tanış ve kampüste neler olduğunu keşfet.</p>
+                    <a class="acilis-baglanti" href="#etkinlikler">Etkinlikleri incele ↓</a>
+                </div>
+                <img src="/kampus-logo.png" alt="" width="160" height="160">
+            </section>
 
-            <div class="filtreler">
-                <label>
-                    Etkinlik ara
-                    <input id="arama" type="search" placeholder="Örn. Robotik">
-                </label>
+            <section id="kesfet" class="kesif" aria-labelledby="kesif-baslik">
+                <h2 id="kesif-baslik">İlgi alanına göre keşfet</h2>
+                <div class="kesif-listesi">
+                    <a href="/?kategori=At%C3%B6lye#etkinlikler">Atölyeler <span aria-hidden="true">→</span></a>
+                    <a href="/?kategori=Seminer#etkinlikler">Seminerler <span aria-hidden="true">→</span></a>
+                    <a href="/?kategori=Spor#etkinlikler">Spor etkinlikleri <span aria-hidden="true">→</span></a>
+                </div>
+            </section>
 
-                <label>
-                    Kategori
-                    <select id="kategori">
-                        <option value="">Tümü</option>
-                        <option>Atölye</option>
-                        <option>Seminer</option>
-                        <option>Spor</option>
-                    </select>
-                </label>
+            <section id="etkinlikler" aria-labelledby="etkinlik-baslik">
+                <div class="giris">
+                    <h2 id="etkinlik-baslik">Yaklaşan etkinlikler</h2>
+                </div>
 
-                <label>
-                    Tarih
-                    <input id="tarih" type="date">
-                </label>
+                <div class="filtreler">
+                    <label>
+                        Etkinlik ara
+                        <input id="arama" type="search" placeholder="Örn. Robotik">
+                    </label>
 
-                <button id="temizle" class="ikincil" type="button">
-                    Filtreleri temizle
-                </button>
-            </div>
+                    <label>
+                        Kategori
+                        <select id="kategori">
+                            <option value="">Tümü</option>
+                            <option>Atölye</option>
+                            <option>Seminer</option>
+                            <option>Spor</option>
+                        </select>
+                    </label>
 
-            <p id="sonuc-sayisi" class="soluk" role="status"></p>
-            <div id="etkinlik-listesi" class="etkinlik-listesi"></div>
-        </section>
+                    <label>
+                        Tarih
+                        <input id="tarih" type="date">
+                    </label>
+
+                    <button id="temizle" class="ikincil" type="button">
+                        Filtreleri temizle
+                    </button>
+                </div>
+
+                <p id="sonuc-sayisi" class="soluk" role="status"></p>
+                <div id="etkinlik-listesi" class="etkinlik-listesi"></div>
+            </section>
+
+            <section id="nasil-katilirim" class="katilim" aria-labelledby="katilim-baslik">
+                <h2 id="katilim-baslik">Nasıl katılırım?</h2>
+                <ol>
+                    <li>İlgini çeken etkinliğin detayını aç.</li>
+                    <li>Kontenjan varsa <strong>Yer ayırt</strong> düğmesine bas.</li>
+                    <li>Kaydını <strong>Kayıtlarım</strong> bölümünden görüntüle veya iptal et.</li>
+                </ol>
+            </section>
+        </div>
 
         <section id="kayitlarim" aria-labelledby="kayit-baslik" hidden>
             <h1 id="kayit-baslik">Kayıtlarım</h1>
@@ -69,33 +99,6 @@
 
         <p id="bildirim" role="status"></p>
     </main>
-
-    <dialog id="etkinlik-detayi" aria-labelledby="detay-baslik">
-        <form method="dialog" class="kapat-alani">
-            <button class="ikincil" aria-label="Detayı kapat" autofocus>✕</button>
-        </form>
-
-        <div id="detay-kapak" class="kapak" aria-hidden="true"></div>
-
-        <div class="detay-icerik">
-            <span id="detay-kategori" class="etiket"></span>
-            <h2 id="detay-baslik"></h2>
-            <p id="detay-aciklama"></p>
-
-            <dl>
-                <dt>Tarih</dt>
-                <dd id="detay-tarih"></dd>
-
-                <dt>Konum</dt>
-                <dd id="detay-konum"></dd>
-
-                <dt>Kontenjan</dt>
-                <dd id="detay-yer"></dd>
-            </dl>
-
-            <button id="kayit-ol" type="button">Kayıt ol</button>
-        </div>
-    </dialog>
 
     <template id="kart-sablonu">
         <article class="etkinlik-karti">
@@ -107,7 +110,7 @@
                 <p class="kart-tarih"></p>
                 <p class="kart-konum"></p>
                 <p class="kart-yer"></p>
-                <button type="button"></button>
+                <a class="detay-baglanti">Detayı gör →</a>
             </div>
         </article>
     </template>
